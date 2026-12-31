@@ -291,9 +291,22 @@ details.row-details .row-ctl{margin-top:10px}
 .action-zone .field label{text-shadow:0 1px 8px var(--bg)}
 #tab-hoje{padding-bottom:170px}
 [hidden]{display:none !important}
+
+/* Título grande rola com o conteúdo; ao passar dele, surge a barra compacta de vidro. */
+.compact-head{
+  position:fixed;top:0;left:0;right:0;z-index:28;pointer-events:none;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;
+  text-align:center;font-size:1.0625rem;font-weight:600;color:var(--ink);
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+  border-bottom:1px solid var(--glass-edge);
+  opacity:0;transform:translateY(-6px);transition:opacity .22s,transform .22s;
+}
+.compact-head.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div class="compact-head" id="compact-head" aria-hidden="true">Hoje</div>
 <main class="wrap">
   <p class="sync" id="sync-note" hidden></p>
 
@@ -502,7 +515,7 @@ details.row-details .row-ctl{margin-top:10px}
 (function () {
   'use strict';
 
-  var VERSION = '3.1.0';
+  var VERSION = '3.2.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1227,6 +1240,21 @@ details.row-details .row-ctl{margin-top:10px}
     setTimeout(function () { syncBackup(false); }, 2500);
   }
 
+
+
+  /* Barra compacta: aparece quando o título grande sai da tela. */
+  (function () {
+    var el = document.getElementById('compact-head');
+    var names = { hoje: 'Hoje', calendario: 'Calendário', ajustes: 'Ajustes' };
+    function upd() {
+      var tab = (location.hash || '#hoje').slice(1);
+      el.textContent = names[tab] || 'Hoje';
+      el.classList.toggle('show', window.scrollY > 72);
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('hashchange', upd);
+    upd();
+  })();
 
   /* Bolha da tab bar: cresce no toque, segue o dedo esticando e encaixa com mola. */
   (function () {
