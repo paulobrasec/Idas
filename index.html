@@ -326,9 +326,26 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .date-row{display:flex;align-items:center;gap:7px}
 #tempo-icone{display:inline-flex;line-height:0}
 #tempo-icone svg{width:22px;height:22px}
+
+/* Fundo por condicao do tempo: campo de cor abaulado em cima e embaixo, dissolvendo no preto. */
+#fundo{position:fixed;inset:0;z-index:-1;background:#000;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+#fundo.on{opacity:1}
+#fundo .camada{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;
+  -webkit-mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%);
+  mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%)}
+#fundo .camada.ativa{opacity:1}
+@media (prefers-reduced-motion:reduce){#fundo,#fundo .camada{transition:none}}
+.switch{position:relative;width:51px;height:31px;border-radius:999px;border:0;background:var(--raised);cursor:pointer;flex:none;transition:background .25s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .25s}
+.switch[aria-checked="true"]{background:#34C759}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.fundo-opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.fundo-op{border:1px solid var(--line);background:var(--surface);color:var(--body);border-radius:999px;padding:7px 13px;font-size:.9375rem;cursor:pointer}
+.fundo-op.sel{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600}
 </style>
 </head>
 <body>
+<div id="fundo" aria-hidden="true"><div class="camada"></div><div class="camada"></div></div>
 <div class="compact-head" id="compact-head" aria-hidden="true">Hoje</div>
 <main class="wrap">
   <p class="sync" id="sync-note" hidden></p>
@@ -441,6 +458,24 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
             <button class="sw" type="button" data-v="grafite" aria-label="Grafite"></button>
           </div>
         </div>
+
+        <div class="row">
+          <div class="row-text"><div class="row-title">Fundo do tempo</div><div class="row-sub">Na aba Hoje, no tema escuro</div></div>
+          <button class="switch" id="fundo-switch" type="button" role="switch" aria-checked="true" aria-label="Fundo do tempo"></button>
+        </div>
+        <div class="row" id="fundo-modo-row">
+          <div class="row-text"><div class="row-title">Modo do fundo</div></div>
+          <div class="row-ctl full">
+            <div class="seg" id="fundo-modo" role="group" aria-label="Modo do fundo">
+              <button type="button" data-v="dinamico">Dinâmico</button>
+              <button type="button" data-v="estatico">Estático</button>
+            </div>
+          </div>
+        </div>
+        <div class="row" id="fundo-var-row" hidden>
+          <div class="row-text"><div class="row-title">Variação</div></div>
+          <div class="row-ctl full"><div class="fundo-opcoes" id="fundo-opcoes"></div></div>
+        </div>
         <div class="row">
           <div class="row-text"><div class="row-title">Tamanho do texto</div></div>
           <div class="row-ctl full">
@@ -537,7 +572,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.5.1';
+  var VERSION = '1.6.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1264,6 +1299,87 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 
 
 
+
+  /* Fundo por condicao do tempo, com defaults de seguranca sem internet. */
+  var FUNDOS = {
+    'sol':        ['#05146E','#0055EB','#4682FF','#AF96FF','#FF9BAF','#FF780A'],
+    'nuvem-sol':  ['#193782','#3773D7','#78A5F0','#C3C3F8','#FCCD AF'.replace(' ',''),'#F89646'],
+    'lua':        ['#05082D','#12195F','#372D87','#7355B9','#B991DC','#D7B4EB'],
+    'nuvem-lua':  ['#141E50','#2D3A78','#5C5C9E','#948AC0','#CBB7DA','#E4D0E8'],
+    'nuvem':      ['#2D3C55','#506487','#7D91B2','#AF C0D6'.replace(' ',''),'#D7E2F0','#F0F5FB'],
+    'nuvem-chuva':['#0A2050','#1C4187','#4169AA','#7096C8','#A5C3E2','#CDE1F2'],
+    'chuva-lua':  ['#060E3A','#162662','#344488','#6267A6','#999CCB','#C3C3E1'],
+    'chuva-sol':  ['#0C2D8C','#2364E1','#5F91F8','#AAA8FC','#FFB698','#FF761C']
+  };
+  var FUNDO_NOMES = {'sol':'Sol','nuvem-sol':'Nuvem com sol','lua':'Lua','nuvem-lua':'Nuvem com lua','nuvem':'Nuvem','nuvem-chuva':'Nuvem com chuva','chuva-lua':'Chuva com lua','chuva-sol':'Chuva com sol'};
+  var fundoCfg = { on: true, modo: 'dinamico', estatico: 'sol', ultimo: 'nuvem-sol' };
+  try {
+    var fc = JSON.parse(localStorage.getItem('tod-fundo') || 'null');
+    if (fc) {
+      if (typeof fc.on === 'boolean') fundoCfg.on = fc.on;
+      if (fc.modo === 'dinamico' || fc.modo === 'estatico') fundoCfg.modo = fc.modo;
+      if (FUNDOS[fc.estatico]) fundoCfg.estatico = fc.estatico;
+      if (FUNDOS[fc.ultimo]) fundoCfg.ultimo = fc.ultimo;
+    }
+  } catch (e) {}
+  function fundoSalvar() { try { localStorage.setItem('tod-fundo', JSON.stringify(fundoCfg)); } catch (e) {} }
+  function fundoGradiente(kind) {
+    var c = FUNDOS[kind] || FUNDOS['nuvem-sol'];
+    return 'linear-gradient(180deg,' + c[0] + ' 8%,' + c[1] + ' 24%,' + c[2] + ' 40%,' + c[3] + ' 56%,' + c[4] + ' 70%,' + c[5] + ' 84%)';
+  }
+  var fundoAtual = null, fundoCamada = 0;
+  function fundoEscuro() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function fundoAplicar(kind) {
+    var fundo = document.getElementById('fundo');
+    if (!fundo) return;
+    var mostrar = fundoCfg.on && fundoEscuro();
+    fundo.classList.toggle('on', mostrar);
+    if (!mostrar || kind === fundoAtual) return;
+    fundoAtual = kind;
+    var camadas = fundo.children;
+    fundoCamada = 1 - fundoCamada;
+    camadas[fundoCamada].style.background = fundoGradiente(kind);
+    camadas[fundoCamada].classList.add('ativa');
+    camadas[1 - fundoCamada].classList.remove('ativa');
+  }
+  function fundoRefresh() {
+    fundoAplicar(fundoCfg.modo === 'estatico' ? fundoCfg.estatico : fundoCfg.ultimo);
+    var sw = document.getElementById('fundo-switch');
+    if (sw) sw.setAttribute('aria-checked', fundoCfg.on ? 'true' : 'false');
+    document.querySelectorAll('#fundo-modo button').forEach(function (b) {
+      b.classList.toggle('sel', b.dataset.v === fundoCfg.modo);
+    });
+    var varRow = document.getElementById('fundo-var-row');
+    if (varRow) varRow.hidden = !(fundoCfg.on && fundoCfg.modo === 'estatico');
+    var modoRow = document.getElementById('fundo-modo-row');
+    if (modoRow) modoRow.hidden = !fundoCfg.on;
+    document.querySelectorAll('#fundo-opcoes .fundo-op').forEach(function (b) {
+      b.classList.toggle('sel', b.dataset.v === fundoCfg.estatico);
+    });
+  }
+  (function fundoInit() {
+    var opcoes = document.getElementById('fundo-opcoes');
+    if (opcoes) {
+      Object.keys(FUNDOS).forEach(function (kind) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'fundo-op'; b.dataset.v = kind; b.textContent = FUNDO_NOMES[kind];
+        b.addEventListener('click', function () { fundoCfg.estatico = kind; fundoSalvar(); fundoRefresh(); });
+        opcoes.appendChild(b);
+      });
+    }
+    var sw = document.getElementById('fundo-switch');
+    if (sw) sw.addEventListener('click', function () { fundoCfg.on = !fundoCfg.on; fundoSalvar(); fundoRefresh(); });
+    document.querySelectorAll('#fundo-modo button').forEach(function (b) {
+      b.addEventListener('click', function () { fundoCfg.modo = b.dataset.v; fundoSalvar(); fundoRefresh(); });
+    });
+    fundoRefresh();
+  })();
+
   /* Ícone de tempo de São Paulo (fixo, sem permissão de localização). */
   (function () {
     var SUN = '<g stroke="#FFB800" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g><circle cx="12" cy="12" r="4.2" fill="#FFCC00"/>';
@@ -1281,7 +1397,9 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
       }[kind];
       return '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
     }
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&current=weather_code,is_day&timezone=America%2FSao_Paulo')
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 6000);
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&current=weather_code,is_day&timezone=America%2FSao_Paulo', ctl ? { signal: ctl.signal } : undefined)
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var c = j.current.weather_code, day = j.current.is_day === 1, kind;
@@ -1291,6 +1409,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
         else if (c === 1 || c === 2) kind = day ? 'nuvem-sol' : 'nuvem-lua';
         else kind = 'nuvem';
         document.getElementById('tempo-icone').innerHTML = icon(kind);
+        fundoCfg.ultimo = kind; fundoSalvar(); fundoRefresh();
       }).catch(function () {});
   })();
 
