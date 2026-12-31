@@ -332,7 +332,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
   <section class="tab" id="tab-hoje">
     <header class="head">
       <p class="eyebrow" id="hoje-data"></p>
-      <h1 id="hoje-titulo">Hoje</h1>
     </header>
     <div class="card" id="card-mes">
       <div class="card-top"><span class="cap" id="mes-label"></span><span class="meta-count" id="mes-count"></span></div>
@@ -534,7 +533,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.3.2';
+  var VERSION = '1.4.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -886,7 +885,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
     var nt = $('nota-hoje');
     if (lastToday !== t) { lastToday = t; nt.value = ''; }
     $('hoje-data').textContent = cap1(fmtLongo.format(now));
-    $('hoje-titulo').textContent = 'Hoje';
     var b = $('btn-fui');
     b.textContent = rec ? '✓ Registrado. Toque para desfazer' : 'Fui hoje';
     b.className = 'btn big ' + (rec ? 'tinted' : 'primary');
