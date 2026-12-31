@@ -357,6 +357,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 #fundo-var-row .row-ctl{min-width:0;width:100%}
 .fundo-opcoes{width:100%;max-width:100%;min-width:0;padding:4px 20px 10px;scroll-padding-left:20px;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .fundo-op .nome{min-height:2.5em}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -586,7 +587,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.8.1';
+  var VERSION = '1.8.2';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
