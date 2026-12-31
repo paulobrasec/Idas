@@ -322,6 +322,10 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
   background:var(--glass-bg);
   -webkit-mask-image:none;mask-image:none;
 }
+
+.date-row{display:flex;align-items:center;gap:7px}
+#tempo-icone{display:inline-flex;line-height:0}
+#tempo-icone svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -331,7 +335,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 
   <section class="tab" id="tab-hoje">
     <header class="head">
-      <p class="eyebrow" id="hoje-data"></p>
+      <p class="eyebrow date-row"><span id="hoje-data"></span><span id="tempo-icone" aria-hidden="true"></span></p>
     </header>
     <div class="card" id="card-mes">
       <div class="card-top"><span class="cap" id="mes-label"></span><span class="meta-count" id="mes-count"></span></div>
@@ -533,7 +537,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.4.0';
+  var VERSION = '1.5.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1258,6 +1262,37 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
   }
 
 
+
+
+  /* Ícone de tempo de São Paulo (fixo, sem permissão de localização). */
+  (function () {
+    var SUN = '<g stroke="#FFB800" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g><circle cx="12" cy="12" r="4.2" fill="#FFCC00"/>';
+    var MOON = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="#FFD60A"/>';
+    var CLOUD = '<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 10 3.8 3.8 0 0 1 17.5 18Z" fill="#D8DEE6"/>';
+    var RAIN = '<g stroke="#0A84FF" stroke-width="2" stroke-linecap="round"><path d="M8.5 19.5 7.8 22M13 19.5l-.7 2.5M17.5 19.5l-.7 2.5"/></g>';
+    function icon(kind) {
+      var inner = {
+        sol: SUN, lua: MOON, nuvem: CLOUD,
+        'nuvem-sol': '<g transform="translate(5 -3) scale(.72)">' + SUN + '</g>' + CLOUD,
+        'nuvem-lua': '<g transform="translate(6 -3) scale(.7)">' + MOON + '</g>' + CLOUD,
+        'nuvem-chuva': CLOUD + RAIN,
+        'chuva-sol': '<g transform="translate(5 -4) scale(.68)">' + SUN + '</g>' + CLOUD + RAIN,
+        'chuva-lua': '<g transform="translate(6 -4) scale(.66)">' + MOON + '</g>' + CLOUD + RAIN
+      }[kind];
+      return '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
+    }
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&current=weather_code,is_day&timezone=America%2FSao_Paulo')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var c = j.current.weather_code, day = j.current.is_day === 1, kind;
+        var chuva = [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].indexOf(c) >= 0;
+        if (chuva) kind = (c === 80 || c === 81 || c === 82) ? (day ? 'chuva-sol' : 'chuva-lua') : 'nuvem-chuva';
+        else if (c === 0) kind = day ? 'sol' : 'lua';
+        else if (c === 1 || c === 2) kind = day ? 'nuvem-sol' : 'nuvem-lua';
+        else kind = 'nuvem';
+        document.getElementById('tempo-icone').innerHTML = icon(kind);
+      }).catch(function () {});
+  })();
 
   /* Barra compacta: aparece quando o título grande sai da tela. */
   (function () {
