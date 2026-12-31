@@ -251,6 +251,22 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
 .step .ib{transition:transform .22s cubic-bezier(.3,1.5,.4,1)}
 .step .ib:active{transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.btn.big:active,.seg button:active,.step .ib:active{transform:none}}
+
+/* Bolha como no iOS (Arquivos): cresce além da altura da barra, translúcida,
+   amplia ícone+rótulo sob ela, estica no arrasto e encaixa com mola. Sem filtro SVG. */
+.tabs{overflow:visible}
+.glass-pill{z-index:0}
+.tab-btn{position:relative;z-index:1}
+.tab-btn svg,.tab-btn span{transition:transform .3s cubic-bezier(.3,1.4,.4,1)}
+.tabs.pressed .glass-pill,.tabs.dragging .glass-pill{
+  filter:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.06) 40%,rgba(255,255,255,.18)),rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(3px) saturate(200%) brightness(1.08);
+  backdrop-filter:blur(3px) saturate(200%) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(0,0,0,.10),inset 1px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.16);
+}
+.tabs .tab-btn.mag svg{transform:scale(1.45)}
+.tabs .tab-btn.mag span{transform:scale(1.18)}
 </style>
 </head>
 <body>
@@ -472,7 +488,7 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
 (function () {
   'use strict';
 
-  var VERSION = '2.2.1';
+  var VERSION = '2.3.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1212,14 +1228,15 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
     var btns = Array.prototype.slice.call(bar.querySelectorAll('.tab-btn'));
     var drag = null;
     function idx() { return btns.findIndex(function (b) { return b.getAttribute('aria-current') === 'page'; }); }
+    function mag(i) { btns.forEach(function (b, j) { b.classList.toggle('mag', j === i); }); }
     function place(i, scale, stretch) {
-      pill.style.transform = 'translateX(' + (i * 100) + '%) scale(' + (scale * stretch) + ',' + scale + ')';
+      pill.style.transform = 'translateX(' + (i * 100) + '%) scale(' + (1.08 * stretch) + ',' + scale + ')';
     }
     bar.addEventListener('pointerdown', function (e) {
       var r = bar.getBoundingClientRect(), w = (r.width - 10) / 3;
       drag = { x0: e.clientX, i0: idx(), w: w, moved: false };
       bar.classList.add('pressed');
-      place(drag.i0, 1.16, 1.06);
+      place(drag.i0, 1.42, 1.05); mag(drag.i0);
       bar.setPointerCapture(e.pointerId);
     });
     bar.addEventListener('pointermove', function (e) {
@@ -1229,14 +1246,14 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
       if (!drag.moved) return;
       var pos = Math.min(2, Math.max(0, drag.i0 + dx / drag.w));
       var stretch = 1 + Math.min(.22, Math.abs(dx) / drag.w * .18);
-      place(pos, 1.16, stretch);
+      place(pos, 1.42, stretch); mag(Math.round(pos));
     });
     function end(e) {
       if (!drag) return;
       var r = bar.getBoundingClientRect(), w = (r.width - 10) / 3;
       var pos = drag.moved ? Math.round(Math.min(2, Math.max(0, drag.i0 + (e.clientX - drag.x0) / w)))
                             : Math.min(2, Math.max(0, Math.floor((e.clientX - r.left - 5) / w)));
-      bar.classList.remove('pressed', 'dragging');
+      bar.classList.remove('pressed', 'dragging'); mag(-1);
       pill.style.transform = '';
       drag = null;
       var tab = btns[pos].dataset.tab;
@@ -1244,7 +1261,7 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
     }
     bar.addEventListener('pointerup', end);
     bar.addEventListener('pointercancel', function () {
-      bar.classList.remove('pressed', 'dragging'); pill.style.transform = ''; drag = null;
+      bar.classList.remove('pressed', 'dragging'); mag(-1); pill.style.transform = ''; drag = null;
     });
     btns.forEach(function (b) { b.addEventListener('click', function (e) { e.stopImmediatePropagation(); }, true); });
   })();
