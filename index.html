@@ -278,6 +278,19 @@ details.row-details summary::after{content:"›";color:var(--muted);font-size:1.
 details.row-details[open] summary::after{transform:rotate(90deg)}
 details.row-details .row-ctl{margin-top:10px}
 .foot-note{text-align:center;color:var(--muted);font-size:.8125rem;margin:18px 0 4px}
+
+/* Ação flutuante acima da tab bar, ancorada nela: mesma distância das bordas (16px). */
+.tabs{height:68px}
+.action-zone{
+  position:fixed;z-index:29;
+  left:max(16px,env(safe-area-inset-left,0px));
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:calc(env(safe-area-inset-bottom,0px) + 8px + 68px + 16px);
+  max-width:560px;margin:0 auto;padding-top:0;
+}
+.action-zone .field label{text-shadow:0 1px 8px var(--bg)}
+#tab-hoje{padding-bottom:170px}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -489,7 +502,7 @@ details.row-details .row-ctl{margin-top:10px}
 (function () {
   'use strict';
 
-  var VERSION = '3.0.0';
+  var VERSION = '3.1.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
