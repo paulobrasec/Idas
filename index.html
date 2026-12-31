@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tod</title>
-<meta name="description" content="Tod — controle pessoal das idas presenciais ao trabalho: registre o dia, acompanhe a meta mensal e exporte os dados.">
+<meta name="description" content="Tod, controle pessoal das idas presenciais ao trabalho: registre o dia, acompanhe a meta mensal e exporte os dados.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090F16">
 <link rel="manifest" href="manifest.json">
@@ -267,6 +267,17 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
 }
 .tabs .tab-btn.mag svg{transform:scale(1.45)}
 .tabs .tab-btn.mag span{transform:scale(1.18)}
+
+.week .on.today b{color:var(--on-accent);box-shadow:none}
+#tab-hoje{display:flex;flex-direction:column;min-height:calc(100dvh - 190px)}
+.action-zone{margin-top:auto;padding-top:28px}
+details.row-details{width:100%}
+details.row-details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.row-details summary::-webkit-details-marker{display:none}
+details.row-details summary::after{content:"›";color:var(--muted);font-size:1.25rem;transition:transform .2s}
+details.row-details[open] summary::after{transform:rotate(90deg)}
+details.row-details .row-ctl{margin-top:10px}
+.foot-note{text-align:center;color:var(--muted);font-size:.8125rem;margin:18px 0 4px}
 </style>
 </head>
 <body>
@@ -286,12 +297,12 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
       <button class="link" id="link-meta" type="button" hidden>Definir meta</button>
     </div>
     <div class="week" id="semana" aria-label="Semana atual"></div>
-    <div class="stack">
-      <button class="btn big primary" id="btn-fui" type="button">Fui hoje</button>
-      <div class="field" id="nota-box" hidden>
+    <div class="stack action-zone">
+      <div class="field" id="nota-box">
         <label for="nota-hoje">Observação (opcional)</label>
         <input class="input" id="nota-hoje" type="text" maxlength="200" placeholder="Ex.: reunião de planejamento" autocomplete="off" enterkeyhint="done">
       </div>
+      <button class="btn big primary" id="btn-fui" type="button">Fui hoje</button>
     </div>
   </section>
 
@@ -305,14 +316,13 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
       </div>
       <div class="dow" id="dow" aria-hidden="true"></div>
       <div class="grid" id="grade"></div>
-      <p class="sub" id="cal-resumo"></p>
     </div>
     <section class="card detail" id="detalhe" hidden>
       <h2 id="det-data"></h2>
       <input class="input" id="nota-dia" type="text" maxlength="200" placeholder="Observação (opcional)" autocomplete="off" aria-label="Observação do dia" enterkeyhint="done">
       <button class="btn small primary" id="det-btn" type="button">Marcar presença</button>
     </section>
-    <section id="notas-mes-box" hidden>
+    <section id="notas-mes-box">
       <h2 id="notas-mes-titulo">Anotações do mês</h2>
       <ul class="list" id="notas-mes"></ul>
     </section>
@@ -399,10 +409,7 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
       <h3 class="gl">Dados</h3>
       <div class="group">
         <div class="row">
-          <div class="row-text"><div class="row-title">Armazenamento</div><div class="row-sub" id="armaz-txt"></div></div>
-        </div>
-        <div class="row">
-          <div class="row-text"><div class="row-title">Backup automático (GitHub)</div><div class="row-sub" id="backup-status">Não configurado.</div></div>
+          <details class="row-details"><summary><span class="row-title">Backup automático</span></summary><div class="row-sub" id="backup-status">Não configurado.</div>
           <div class="row-ctl full">
             <input class="input" id="bk-owner" type="text" placeholder="Usuário do GitHub" autocomplete="off" autocapitalize="none" aria-label="Usuário do GitHub">
             <input class="input" id="bk-repo" type="text" placeholder="Repositório privado (ex.: Tod-backup)" autocomplete="off" autocapitalize="none" aria-label="Repositório privado de backup">
@@ -414,14 +421,14 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
             </div>
             <button class="link" id="bk-remove" type="button" hidden>Remover token deste aparelho</button>
             <p class="sub">O token fica só neste aparelho e nunca vai para o código público. Use um token fine-grained com acesso somente a esse repositório privado.</p>
-          </div>
+          </div></details>
         </div>
         <div class="row">
-          <div class="row-text"><div class="row-title">Cópias neste aparelho</div><div class="row-sub" id="snap-txt"></div></div>
-          <div class="row-ctl"><button class="btn small outline" id="snap-restore" type="button">Restaurar anterior</button></div>
+          <div class="row-text"><div class="row-title">Desfazer alterações</div><div class="row-sub" id="snap-txt"></div></div>
+          <div class="row-ctl"><button class="btn small outline" id="snap-restore" type="button">Voltar ao estado anterior</button></div>
         </div>
         <div class="row">
-          <div class="row-text"><div class="row-title">Exportar idas</div><div class="row-sub">Arquivo CSV com todos os meses.</div></div>
+          <details class="row-details"><summary><span class="row-title">Exportar idas</span></summary><div class="row-sub">Arquivo CSV com todos os meses.</div>
           <div class="row-ctl full">
             <div class="row-btns">
               <button class="btn small primary" id="btn-exp-arq" type="button" hidden>Salvar arquivo CSV</button>
@@ -431,28 +438,22 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
               <p class="sub">Selecione o texto abaixo e copie. Ele inclui todos os meses.</p>
               <textarea class="input" id="export-text" readonly aria-label="Dados para copiar"></textarea>
             </div>
-          </div>
+          </div></details>
         </div>
         <div class="row">
-          <div class="row-text"><div class="row-title">Importar idas</div><div class="row-sub">Cole uma linha por dia, no formato data;observação, como no arquivo exportado.</div></div>
+          <details class="row-details"><summary><span class="row-title">Importar idas</span></summary><div class="row-sub">Cole uma linha por dia, no formato data;observação, como no arquivo exportado.</div>
           <div class="row-ctl full">
             <textarea class="input" id="imp-text" aria-label="Linhas para importar" placeholder="2026-12-09;reunião de planejamento"></textarea>
             <div class="row-btns">
               <button class="btn small outline" id="btn-importar" type="button">Importar</button>
             </div>
             <p class="sub" id="imp-msg" role="status"></p>
-          </div>
+          </div></details>
         </div>
       </div>
     </section>
 
-    <section>
-      <h3 class="gl">Sobre</h3>
-      <div class="group">
-        <div class="row"><div class="row-title">Versão</div><div class="row-val" id="versao"></div></div>
-        <div class="row"><div class="row-title">Idas registradas</div><div class="row-val" id="total-idas">0</div></div>
-      </div>
-    </section>
+    <p class="foot-note">Tod <span id="versao"></span></p>
   </section>
 </main>
 
@@ -488,13 +489,13 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
 (function () {
   'use strict';
 
-  var VERSION = '2.3.0';
+  var VERSION = '3.0.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
   var LS_SNAP = 'idas-ao-trabalho:copias:v1';
   var TABS = ['hoje', 'calendario', 'ajustes'];
-  var DOW_SHORT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  var DOW_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   var MES_CURTO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   var ACENTOS = { azul: 'Azul', laranja: 'Laranja', grafite: 'Grafite' };
 
@@ -803,8 +804,8 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
     else status.textContent = 'Configurado. O primeiro backup roda ao salvar.' + expWarn;
     var snaps = lsGet(LS_SNAP) || [];
     $('snap-txt').textContent = snaps.length
-      ? snaps.length + (snaps.length === 1 ? ' cópia guardada' : ' cópias guardadas') + ' neste aparelho, para desfazer um erro.'
-      : 'Nenhuma cópia ainda.';
+      ? 'O app guarda automaticamente o estado anterior a cada alteração. Se algo sair errado, volte um passo.'
+      : 'Nada para desfazer por enquanto.';
   }
 
   /* ---------- cálculos ---------- */
@@ -840,11 +841,10 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
     var nt = $('nota-hoje');
     if (lastToday !== t) { lastToday = t; nt.value = ''; }
     $('hoje-data').textContent = cap1(fmtLongo.format(now));
-    $('hoje-titulo').textContent = rec ? 'Presença registrada' : 'Você foi hoje?';
+    $('hoje-titulo').textContent = 'Hoje';
     var b = $('btn-fui');
-    b.textContent = rec ? '✓ Registrado — desfazer' : 'Fui hoje';
+    b.textContent = rec ? '✓ Registrado. Toque para desfazer' : 'Fui hoje';
     b.className = 'btn big ' + (rec ? 'tinted' : 'primary');
-    $('nota-box').hidden = !rec;
     if (rec && document.activeElement !== nt) nt.value = rec.note;
 
     var ym = t.slice(0, 7), n = countMonth(ym), goal = goalFor(ym);
@@ -865,7 +865,7 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
         var bd = bdLeft(from, now.getMonth());
         /* Dias úteis só importam quando o prazo aperta; fora isso, são ruído. */
         $('mes-texto').textContent = falta > bd
-          ? 'Restam ' + pl(bd, 'dia útil', 'dias úteis') + ' no mês — a meta não fecha só com dias úteis.'
+          ? 'Restam ' + pl(bd, 'dia útil', 'dias úteis') + ' no mês. A meta não fecha só com dias úteis.'
           : (bd - falta <= 2
             ? 'Restam ' + pl(bd, 'dia útil', 'dias úteis') + ' no mês. Sem muita folga.'
             : 'Você está no ritmo.');
@@ -877,7 +877,7 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
       $('link-meta').hidden = false;
     }
 
-    var sem = $('semana'), labels = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    var sem = $('semana'), labels = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
     var ini = new Date(now); ini.setDate(now.getDate() - ((now.getDay() - S.cfg.weekStart + 7) % 7));
     sem.replaceChildren();
     for (var i = 0; i < 7; i++) {
@@ -936,10 +936,6 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
     if (S.gridKey !== key) { buildGrid(y, m); S.gridKey = key; }
     updateDays();
 
-    var n = countMonth(S.viewYM), goal = goalFor(S.viewYM);
-    $('cal-resumo').textContent = goal > 0
-      ? pl(n, 'ida', 'idas') + ' de uma meta de ' + goal
-      : pl(n, 'ida', 'idas') + ' no mês';
 
     var det = $('detalhe');
     if (!S.selected) {
@@ -956,18 +952,24 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
     }
 
     var keys = Object.keys(S.visits).filter(function (k) {
-      return k.indexOf(S.viewYM + '-') === 0 && S.visits[k].note;
+      return k.indexOf(S.viewYM + '-') === 0;
     }).sort().reverse();
     var ul = $('notas-mes');
+    if (!keys.length) {
+      var li0 = document.createElement('li');
+      var sp0 = document.createElement('span'); sp0.className = 'li-n';
+      sp0.textContent = 'Nenhuma ida registrada neste mês.';
+      li0.appendChild(sp0); ul.replaceChildren(li0);
+    }
     ul.replaceChildren.apply(ul, keys.map(function (k) {
       var li = document.createElement('li');
       var d = document.createElement('span'); d.className = 'li-d'; d.textContent = labelCurto(k);
-      var nn = document.createElement('span'); nn.className = 'li-n'; nn.textContent = S.visits[k].note;
+      var nn = document.createElement('span'); nn.className = 'li-n'; nn.textContent = S.visits[k].note || '';
       li.appendChild(d); li.appendChild(nn);
       return li;
     }));
-    $('notas-mes-box').hidden = !keys.length;
-    $('notas-mes-titulo').textContent = 'Anotações de ' + fmtMesNome.format(new Date(y, m - 1, 1));
+    $('notas-mes-box').hidden = false;
+    $('notas-mes-titulo').textContent = 'Idas de ' + fmtMesNome.format(new Date(y, m - 1, 1));
   }
 
   function renderAj() {
@@ -987,16 +989,7 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
       b.setAttribute('aria-pressed', b.dataset.v === P.accent ? 'true' : 'false');
     });
     $('acento-nome').textContent = ACENTOS[P.accent];
-    var txt = {
-      loading: 'Conectando à sua conta…',
-      live: 'Na sua conta. Sincroniza entre os seus aparelhos.',
-      stale: 'A conta não respondeu. Mostrando os dados salvos neste aparelho.',
-      error: 'Não foi possível acessar a conta. Mostrando os dados salvos neste aparelho.',
-      local: 'Só neste aparelho, neste navegador. Exporte o CSV de vez em quando para guardar um backup.'
-    };
-    $('armaz-txt').textContent = txt[S.sync] || txt.local;
     renderBackup();
-    $('total-idas').textContent = Object.keys(S.visits).length;
     $('versao').textContent = VERSION;
   }
 
