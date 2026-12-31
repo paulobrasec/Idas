@@ -342,6 +342,17 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .fundo-opcoes{display:flex;flex-wrap:wrap;gap:8px}
 .fundo-op{border:1px solid var(--line);background:var(--surface);color:var(--body);border-radius:999px;padding:7px 13px;font-size:.9375rem;cursor:pointer}
 .fundo-op.sel{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600}
+
+.fundo-opcoes{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fundo-opcoes::-webkit-scrollbar{display:none}
+.fundo-op{flex:none;width:74px;border:0;background:none;color:var(--muted);padding:0;cursor:pointer;scroll-snap-align:start;text-align:center;font-size:.75rem;line-height:1.25}
+.fundo-op .mini{display:block;width:74px;height:128px;border-radius:16px;background:#000;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.fundo-op .mini i{position:absolute;inset:0;display:block;
+  -webkit-mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%);
+  mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%)}
+.fundo-op .nome{display:block;margin-top:6px}
+.fundo-op.sel{color:var(--ink);font-weight:600;background:none}
+.fundo-op.sel .mini{box-shadow:0 0 0 2.5px var(--accent)}
 </style>
 </head>
 <body>
@@ -572,7 +583,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.6.1';
+  var VERSION = '1.7.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1367,7 +1378,9 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
     if (opcoes) {
       Object.keys(FUNDOS).forEach(function (kind) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'fundo-op'; b.dataset.v = kind; b.textContent = FUNDO_NOMES[kind];
+        b.type = 'button'; b.className = 'fundo-op'; b.dataset.v = kind;
+        b.setAttribute('aria-label', FUNDO_NOMES[kind]);
+        b.innerHTML = '<span class="mini"><i style="background:' + fundoGradiente(kind) + '"></i></span><span class="nome">' + FUNDO_NOMES[kind] + '</span>';
         b.addEventListener('click', function () { fundoCfg.estatico = kind; fundoSalvar(); fundoRefresh(); });
         opcoes.appendChild(b);
       });
