@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tod</title>
 <meta name="description" content="Tod, controle pessoal das idas presenciais ao trabalho: registre o dia, acompanhe a meta mensal e exporte os dados.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F2F7">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" id="theme-color" content="#F2F2F7">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -587,7 +586,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.8.0';
+  var VERSION = '1.8.1';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -672,6 +671,9 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
   function applyPrefs() {
     var r = document.documentElement;
     if (P.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', P.theme);
+    var escuro = P.theme === 'dark' || (P.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var tc = document.getElementById('theme-color');
+    if (tc) tc.setAttribute('content', escuro ? '#000000' : '#F2F2F7');
     r.setAttribute('data-accent', P.accent);
     r.setAttribute('data-size', P.size);
   }
