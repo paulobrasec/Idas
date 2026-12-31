@@ -1,4 +1,4 @@
-const CACHE = 'idas-ao-trabalho-v13';
+const CACHE = 'idas-ao-trabalho-v14';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
