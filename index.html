@@ -543,10 +543,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
           </div></details>
         </div>
         <div class="row">
-          <details class="row-details"><summary><span class="row-title">Desfazer alterações</span></summary><div class="row-sub" id="snap-txt"></div>
-          <div class="row-ctl full"><button class="btn small outline" id="snap-restore" type="button">Voltar ao estado anterior</button></div></details>
-        </div>
-        <div class="row">
           <details class="row-details"><summary><span class="row-title">Exportar idas</span></summary><div class="row-sub">Arquivo CSV com todos os meses.</div>
           <div class="row-ctl full">
             <div class="row-btns">
@@ -608,7 +604,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.14.0';
+  var VERSION = '1.14.1';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -687,7 +683,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
       if (['normal', 'grande'].indexOf(p.size) >= 0) P.size = p.size;
     }
   }
-  function saveLocal() { lsSet(LS_DATA, { visits: S.visits, cfg: S.cfg }); snapshotCurrent(); scheduleBackup(); }
+  function saveLocal() { lsSet(LS_DATA, { visits: S.visits, cfg: S.cfg }); scheduleBackup(); }
   function savePrefs() { lsSet(LS_PREFS, P); scheduleBackup(); }
 
   function applyPrefs() {
@@ -757,15 +753,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
-  }
-  function snapshotCurrent() {
-    try {
-      var snaps = lsGet(LS_SNAP) || [], hash = dataHash();
-      if (snaps.length && snaps[snaps.length - 1].hash === hash) return;
-      snaps.push({ at: new Date().toISOString(), hash: hash,
-        visits: JSON.parse(JSON.stringify(S.visits)), cfg: JSON.parse(JSON.stringify(S.cfg)) });
-      lsSet(LS_SNAP, snaps.slice(-30));
-    } catch (e) {}
   }
   function ghUrl() {
     return 'https://api.github.com/repos/' + encodeURIComponent(B.owner) + '/' +
@@ -870,7 +857,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
       if (!window.confirm('Restaurar o backup de ' + when + ' (' + n + ' idas)? Isso substitui os dados deste aparelho.')) {
         B.state = B.lastAt ? 'ok' : 'idle'; renderAll(); return;
       }
-      snapshotCurrent();
       suppressBackup = true;
       S.visits = {};
       Object.keys(data.visits).forEach(function (k) {
@@ -924,10 +910,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
     else if (B.state === 'error' || B.state === 'conflict') status.textContent = B.error;
     else if (B.lastAt) status.textContent = 'Último backup: ' + new Date(B.lastAt).toLocaleString('pt-BR') + '.' + expWarn;
     else status.textContent = 'Configurado. O primeiro backup roda ao salvar.' + expWarn;
-    var snaps = lsGet(LS_SNAP) || [];
-    $('snap-txt').textContent = snaps.length
-      ? 'O app guarda automaticamente o estado anterior a cada alteração. Se algo sair errado, volte um passo.'
-      : 'Nada para desfazer por enquanto.';
   }
 
   /* ---------- cálculos ---------- */
@@ -1278,21 +1260,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
     B.token = ''; B.lastSha = ''; B.lastHash = ''; B.state = 'off'; B.error = '';
     saveBackupCfg(); renderAll(); toast('Token removido deste aparelho.');
   });
-  $('snap-restore').addEventListener('click', function () {
-    var snaps = lsGet(LS_SNAP) || [], hash = dataHash(), prev = null;
-    for (var i = snaps.length - 1; i >= 0; i--) {
-      if (snaps[i].hash !== hash) { prev = snaps[i]; break; }
-    }
-    if (!prev) { toast('Não há cópia anterior para restaurar.'); return; }
-    var n = Object.keys(prev.visits || {}).length;
-    if (!window.confirm('Voltar para a cópia de ' + new Date(prev.at).toLocaleString('pt-BR') + ' (' + n + ' idas)?')) return;
-    S.visits = JSON.parse(JSON.stringify(prev.visits || {}));
-    S.cfg = { defaultGoal: 12, goals: {}, weekStart: 0 };
-    applyCfg(prev.cfg);
-    S.selected = null;
-    saveLocal(); renderAll();
-    toast('Cópia anterior restaurada.');
-  });
 
   $('btn-importar').addEventListener('click', async function () {
     var lines = $('imp-text').value.split(/\r?\n/), items = [], skip = 0;
@@ -1324,7 +1291,6 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
   /* ---------- início ---------- */
 
   loadLocal();
-  snapshotCurrent();
   S.viewYM = today().slice(0, 7);
   applyPrefs();
   route();
