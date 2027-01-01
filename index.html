@@ -18,7 +18,7 @@
   /* Layout: uma coluna de até 560px; o conteúdo rola sob a tab bar fixa; cartões de superfície grandes e ações em pílula. */
   --font-text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,Arial,sans-serif;
   --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,Arial,sans-serif;
-  --a-light:#FF6200; --a-on-light:#FFFFFF; --a-dark:#FF6200; --a-on-dark:#1A0E04;
+  --a-light:#FF6200; --a-on-light:#FFFFFF; --a-dark:#FF8438; --a-on-dark:#1A0E04;
   --bg:#F2F2F7; --surface:#FFFFFF; --raised:#E9E9EB;
   --ink:#000000; --body:#1D1D1F; --muted:#6E6E73; --faint:#86868B; --line:#D2D2D7;
   --accent:var(--a-light); --on-accent:var(--a-on-light);
@@ -34,7 +34,7 @@
     --accent:var(--a-dark); --on-accent:var(--a-on-dark);
     --glass-bg:rgba(40,46,56,.38); --glass-edge:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.28);
     --glass-lo:rgba(0,0,0,.35); --glass-drop:rgba(0,0,0,.5); --glass-sheen:rgba(255,255,255,.12); --glass-pill:rgba(255,255,255,.14);
-    --sw-azul:#007BF7; --sw-laranja:#FF6200; --sw-grafite:#F5F9FE;
+    --sw-azul:#007BF7; --sw-laranja:#FF8438; --sw-grafite:#F5F9FE;
     color-scheme:dark;
   }
 }
@@ -44,11 +44,11 @@
   --accent:var(--a-dark); --on-accent:var(--a-on-dark);
   --glass-bg:rgba(40,46,56,.38); --glass-edge:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.28);
   --glass-lo:rgba(0,0,0,.35); --glass-drop:rgba(0,0,0,.5); --glass-sheen:rgba(255,255,255,.12); --glass-pill:rgba(255,255,255,.14);
-  --sw-azul:#007BF7; --sw-laranja:#FF6200; --sw-grafite:#F5F9FE;
+  --sw-azul:#007BF7; --sw-laranja:#FF8438; --sw-grafite:#F5F9FE;
   color-scheme:dark;
 }
 :root[data-accent="azul"]{--a-light:#0071E3;--a-on-light:#FFFFFF;--a-dark:#007BF7;--a-on-dark:#0B0B0C}
-:root[data-accent="laranja"]{--a-light:#FF6200;--a-on-light:#FFFFFF;--a-dark:#FF6200;--a-on-dark:#1A0E04}
+:root[data-accent="laranja"]{--a-light:#FF6200;--a-on-light:#FFFFFF;--a-dark:#FF8438;--a-on-dark:#1A0E04}
 :root[data-accent="grafite"]{--a-light:#333336;--a-on-light:#FFFFFF;--a-dark:#F5F9FE;--a-on-dark:#0B0B0C}
 :root[data-size="grande"]{font-size:18px}
 
@@ -605,7 +605,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.13.1';
+  var VERSION = '1.13.2';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
