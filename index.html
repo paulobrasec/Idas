@@ -608,7 +608,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 (function () {
   'use strict';
 
-  var VERSION = '1.14.4';
+  var VERSION = '1.14.5';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1087,6 +1087,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
     $('mes-meta-reset').hidden = S.cfg.goals[ym] === undefined;
     document.querySelectorAll('.seg').forEach(function (seg) {
       var pref = seg.dataset.pref;
+      if (!pref) return;
       var cur = pref === 'weekStart' ? String(S.cfg.weekStart) : P[pref];
       seg.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-pressed', b.dataset.v === cur ? 'true' : 'false');
@@ -1239,6 +1240,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
       var b = e.target.closest('button');
       if (!b) return;
       var pref = seg.dataset.pref;
+      if (!pref) return;
       if (pref === 'weekStart') { S.cfg.weekStart = +b.dataset.v; saveCfg(); return; }
       P[pref] = b.dataset.v; savePrefs(); applyPrefs(); renderAll();
     });
