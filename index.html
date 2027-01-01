@@ -627,7 +627,7 @@ html,body{height:100%;height:100lvh}
 (function () {
   'use strict';
 
-  var VERSION = '1.14.8';
+  var VERSION = '1.14.9';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1275,7 +1275,7 @@ html,body{height:100%;height:100lvh}
     if (readBackupFields()) { $('bk-token').value = ''; syncBackup(true); }
   });
   $('bk-now').addEventListener('click', function () {
-    if (B.state === 'conflict' && Object.keys(S.visits).length > 0) forceBackup = true;
+    if (B.state === 'conflict') forceBackup = true;
     if (readBackupFields()) { $('bk-token').value = ''; syncBackup(true); }
   });
   $('bk-restore').addEventListener('click', function () {
