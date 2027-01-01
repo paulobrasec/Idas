@@ -330,8 +330,8 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 #fundo{position:fixed;inset:0;z-index:-1;background:var(--bg);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 #fundo.on{opacity:1}
 #fundo .camada{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;
-  -webkit-mask-image:radial-gradient(145% 52% at 50% -12%,#000 52%,transparent 80%);
-  mask-image:radial-gradient(145% 52% at 50% -12%,#000 52%,transparent 80%)}
+  -webkit-mask-image:radial-gradient(145% 58% at 50% -14%,#000 26%,transparent 88%);
+  mask-image:radial-gradient(145% 58% at 50% -14%,#000 26%,transparent 88%)}
 #fundo .camada.ativa{opacity:1}
 @media (prefers-reduced-motion:reduce){#fundo,#fundo .camada{transition:none}}
 .switch{position:relative;width:51px;height:31px;border-radius:999px;border:0;background:var(--raised);cursor:pointer;flex:none;transition:background .25s}
@@ -347,8 +347,8 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .fundo-op{flex:none;width:74px;border:0;background:none;color:var(--muted);padding:0;cursor:pointer;scroll-snap-align:start;text-align:center;font-size:.75rem;line-height:1.25}
 .fundo-op .mini{display:block;width:74px;height:128px;border-radius:16px;background:var(--bg);overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .fundo-op .mini i{position:absolute;inset:0;display:block;
-  -webkit-mask-image:radial-gradient(145% 52% at 50% -12%,#000 52%,transparent 80%);
-  mask-image:radial-gradient(145% 52% at 50% -12%,#000 52%,transparent 80%)}
+  -webkit-mask-image:radial-gradient(145% 58% at 50% -14%,#000 26%,transparent 88%);
+  mask-image:radial-gradient(145% 58% at 50% -14%,#000 26%,transparent 88%)}
 .fundo-op .nome{display:block;margin-top:6px}
 .fundo-op.sel{color:var(--ink);font-weight:600;background:none}
 .fundo-op.sel .mini{box-shadow:0 0 0 2.5px var(--accent)}
@@ -363,6 +363,9 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 #fundo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 18%);pointer-events:none}
 [data-theme="light"] #fundo::after{display:none}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #fundo::after{display:none}}
+@keyframes fundoDeriva{from{transform:scale(1.06) translate(-1.5%,-1%)}to{transform:scale(1.12) translate(1.5%,1.5%)}}
+#fundo .camada{animation:fundoDeriva 26s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){#fundo .camada{animation:none}}
 </style>
 </head>
 <body>
@@ -592,7 +595,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.11.2';
+  var VERSION = '1.12.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
