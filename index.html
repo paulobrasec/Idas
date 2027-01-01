@@ -587,7 +587,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.9.1';
+  var VERSION = '1.9.2';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1320,25 +1320,25 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 
   /* Fundo por condicao do tempo, com defaults de seguranca sem internet. */
   var FUNDOS = {
-    'sol':        ['#05146E','#0055EB','#4682FF','#AF96FF','#FF9BAF','#FF780A'],
-    'nuvem-sol':  ['#193782','#3773D7','#78A5F0','#C3C3F8','#FCCD AF'.replace(' ',''),'#F89646'],
-    'lua':        ['#05082D','#12195F','#372D87','#7355B9','#B991DC','#D7B4EB'],
-    'nuvem-lua':  ['#141E50','#2D3A78','#5C5C9E','#948AC0','#CBB7DA','#E4D0E8'],
-    'nuvem':      ['#2D3C55','#506487','#7D91B2','#AF C0D6'.replace(' ',''),'#D7E2F0','#F0F5FB'],
-    'nuvem-chuva':['#0A2050','#1C4187','#4169AA','#7096C8','#A5C3E2','#CDE1F2'],
-    'chuva-lua':  ['#060E3A','#162662','#344488','#6267A6','#999CCB','#C3C3E1'],
-    'chuva-sol':  ['#0C2D8C','#2364E1','#5F91F8','#AAA8FC','#FFB698','#FF761C']
+    'sol':        ['#000A47','#003592','#0041CA','#3C00FB','#FE0033','#A44A00'],
+    'nuvem-sol':  ['#0C2055','#154492','#0C57D4','#2121F2','#FCCD AF'.replace(' ',''),'#C55900'],
+    'lua':        ['#02041D','#080D3E','#1F1957','#442D7B','#7630B3','#972FD3'],
+    'nuvem-lua':  ['#0A1134','#19224D','#373764','#514489','#8350A9','#A75BB6'],
+    'nuvem':      ['#1A2536','#303D56','#435779','#AF C0D6'.replace(' ',''),'#5386C7','#5692DB'],
+    'nuvem-chuva':['#041334','#0D2758','#24406D','#315A91','#3478BF','#3E91D7'],
+    'chuva-lua':  ['#020726','#0B1640','#1D2857','#393C6B','#464B96','#5454B1'],
+    'chuva-sol':  ['#031A5C','#0C3B95','#0045D5','#0B05FF','#FC4900','#AF4600']
   };
 
   var FUNDOS_CLARO = {
-    'sol':        ['#B9CCFF','#A8C4FF','#C3B8FF','#FFC4D6','#FFD9B8','#FFE3C2'],
-    'nuvem-sol':  ['#C4D6F5','#BCD2F2','#D2CCF2','#F2D8E4','#FBE3C8','#FDEBD2'],
-    'lua':        ['#C9C4F2','#BDB4EC','#CDBCEC','#E0C8EE','#EFD6F2','#F6E4F6'],
-    'nuvem-lua':  ['#CCD2EE','#C2C8E8','#D2CDEA','#E4D6EC','#F0E0F0','#F7ECF5'],
-    'nuvem':      ['#D4DCE8','#CCD6E4','#DCE4EE','#E8EEF4','#F2F5F9','#F7F9FC'],
-    'nuvem-chuva':['#BCCFEA','#B4C9E8','#C6D6EE','#D8E4F4','#E6EEF8','#EFF4FB'],
-    'chuva-lua':  ['#C2C8EC','#B8C0E6','#CBCDEA','#DCD8EE','#EAE4F4','#F4EFF9'],
-    'chuva-sol':  ['#B4CCFF','#AAC8FF','#C8BCFF','#FFC9D4','#FFDDBE','#FFE7CC']
+    'sol':        ['#D6E1FF','#CDDDFF','#DCD6FF','#FFDDE7','#FFE9D6','#FFEFDC'],
+    'nuvem-sol':  ['#DCE7FA','#D7E5F8','#E5E1F8','#F8E8EF','#FDEFDE','#FEF4E4'],
+    'lua':        ['#DFDCF8','#D8D3F5','#E2D7F5','#EDDFF6','#F6E7F8','#FAEFFA'],
+    'nuvem-lua':  ['#E1E5F6','#DBDFF2','#E5E2F3','#EFE7F4','#F7EDF7','#FBF4F9'],
+    'nuvem':      ['#E6EBF2','#E1E7F0','#EAEFF5','#F1F5F9','#F7F9FC','#FAFCFD'],
+    'nuvem-chuva':['#D7E3F3','#D3E0F2','#DDE7F6','#E8EFF9','#F0F5FB','#F6F9FD'],
+    'chuva-lua':  ['#DBDFF5','#D5DAF1','#E0E2F3','#EAE8F5','#F3EFF9','#F9F6FC'],
+    'chuva-sol':  ['#D4E1FF','#CEDFFF','#DFD8FF','#FFE0E6','#FFEBD9','#FFF1E1']
   };
   var FUNDO_NOMES = {'sol':'Sol','nuvem-sol':'Nuvem com sol','lua':'Lua','nuvem-lua':'Nuvem com lua','nuvem':'Nuvem','nuvem-chuva':'Nuvem com chuva','chuva-lua':'Chuva com lua','chuva-sol':'Chuva com sol'};
   var fundoCfg = { on: true, modo: 'dinamico', estatico: 'sol', ultimo: 'nuvem-sol' };
