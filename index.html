@@ -330,8 +330,8 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 #fundo{position:fixed;inset:0;z-index:-1;background:var(--bg);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 #fundo.on{opacity:1}
 #fundo .camada{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;
-  -webkit-mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%);
-  mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%)}
+  -webkit-mask-image:radial-gradient(118% 50% at 50% 42%,#000 48%,transparent 76%);
+  mask-image:radial-gradient(118% 50% at 50% 42%,#000 48%,transparent 76%)}
 #fundo .camada.ativa{opacity:1}
 @media (prefers-reduced-motion:reduce){#fundo,#fundo .camada{transition:none}}
 .switch{position:relative;width:51px;height:31px;border-radius:999px;border:0;background:var(--raised);cursor:pointer;flex:none;transition:background .25s}
@@ -347,8 +347,8 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .fundo-op{flex:none;width:74px;border:0;background:none;color:var(--muted);padding:0;cursor:pointer;scroll-snap-align:start;text-align:center;font-size:.75rem;line-height:1.25}
 .fundo-op .mini{display:block;width:74px;height:128px;border-radius:16px;background:var(--bg);overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .fundo-op .mini i{position:absolute;inset:0;display:block;
-  -webkit-mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%);
-  mask-image:radial-gradient(135% 62% at 50% 46%,#000 52%,transparent 78%)}
+  -webkit-mask-image:radial-gradient(118% 50% at 50% 42%,#000 48%,transparent 76%);
+  mask-image:radial-gradient(118% 50% at 50% 42%,#000 48%,transparent 76%)}
 .fundo-op .nome{display:block;margin-top:6px}
 .fundo-op.sel{color:var(--ink);font-weight:600;background:none}
 .fundo-op.sel .mini{box-shadow:0 0 0 2.5px var(--accent)}
@@ -358,6 +358,10 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .fundo-opcoes{width:100%;max-width:100%;min-width:0;padding:4px 20px 10px;scroll-padding-left:20px;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .fundo-op .nome{min-height:2.5em}
 [hidden]{display:none !important}
+
+@keyframes fundoDeriva{from{transform:scale(1.12) translate(-2%,-1.5%)}to{transform:scale(1.22) translate(2%,2%)}}
+#fundo .camada{animation:fundoDeriva 26s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){#fundo .camada{animation:none}}
 </style>
 </head>
 <body>
@@ -587,7 +591,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.9.2';
+  var VERSION = '1.10.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1320,25 +1324,25 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 
   /* Fundo por condicao do tempo, com defaults de seguranca sem internet. */
   var FUNDOS = {
-    'sol':        ['#000A47','#003592','#0041CA','#3C00FB','#FE0033','#A44A00'],
-    'nuvem-sol':  ['#0C2055','#154492','#0C57D4','#2121F2','#FCCD AF'.replace(' ',''),'#C55900'],
-    'lua':        ['#02041D','#080D3E','#1F1957','#442D7B','#7630B3','#972FD3'],
-    'nuvem-lua':  ['#0A1134','#19224D','#373764','#514489','#8350A9','#A75BB6'],
-    'nuvem':      ['#1A2536','#303D56','#435779','#AF C0D6'.replace(' ',''),'#5386C7','#5692DB'],
-    'nuvem-chuva':['#041334','#0D2758','#24406D','#315A91','#3478BF','#3E91D7'],
-    'chuva-lua':  ['#020726','#0B1640','#1D2857','#393C6B','#464B96','#5454B1'],
-    'chuva-sol':  ['#031A5C','#0C3B95','#0045D5','#0B05FF','#FC4900','#AF4600']
+    'sol':        ['#06156C','#0D59DF','#5186F5','#B29BF9','#FAA0B2','#F27A17'],
+    'nuvem-sol':  ['#1A3683','#3673D7','#79A6F0','#C3C3F8','#FCCD AF'.replace(' ',''),'#F59749'],
+    'lua':        ['#06082C','#12195F','#362E87','#7356B9','#BA92DC','#D7B5EB'],
+    'nuvem-lua':  ['#141E50','#2D3A78','#5D5D9D','#958AC0','#CBB8DA','#E4D0E8'],
+    'nuvem':      ['#2C3C55','#516387','#7D91B2','#AF C0D6'.replace(' ',''),'#D7E2F0','#F1F5FB'],
+    'nuvem-chuva':['#0B2050','#1B4187','#4069A9','#7196C8','#A6C3E2','#CDE1F2'],
+    'chuva-lua':  ['#060E3A','#162663','#344487','#6367A6','#989BCB','#C4C4E1'],
+    'chuva-sol':  ['#0D2E8D','#2364E1','#6192F6','#ABA9FA','#F9B89D','#F37927']
   };
 
   var FUNDOS_CLARO = {
-    'sol':        ['#D6E1FF','#CDDDFF','#DCD6FF','#FFDDE7','#FFE9D6','#FFEFDC'],
-    'nuvem-sol':  ['#DCE7FA','#D7E5F8','#E5E1F8','#F8E8EF','#FDEFDE','#FEF4E4'],
-    'lua':        ['#DFDCF8','#D8D3F5','#E2D7F5','#EDDFF6','#F6E7F8','#FAEFFA'],
-    'nuvem-lua':  ['#E1E5F6','#DBDFF2','#E5E2F3','#EFE7F4','#F7EDF7','#FBF4F9'],
-    'nuvem':      ['#E6EBF2','#E1E7F0','#EAEFF5','#F1F5F9','#F7F9FC','#FAFCFD'],
-    'nuvem-chuva':['#D7E3F3','#D3E0F2','#DDE7F6','#E8EFF9','#F0F5FB','#F6F9FD'],
-    'chuva-lua':  ['#DBDFF5','#D5DAF1','#E0E2F3','#EAE8F5','#F3EFF9','#F9F6FC'],
-    'chuva-sol':  ['#D4E1FF','#CEDFFF','#DFD8FF','#FFE0E6','#FFEBD9','#FFF1E1']
+    'sol':        ['#BACCFD','#ABC5FD','#C4BAFD','#FEC6D6','#FDD9BA','#FEE3C4'],
+    'nuvem-sol':  ['#C4D6F5','#BBD2F2','#D3CCF2','#F2D8E3','#FAE3C7','#FCECD2'],
+    'lua':        ['#C9C4F2','#BDB5EC','#CDBBED','#E0C9EF','#EFD6F2','#F6E4F6'],
+    'nuvem-lua':  ['#CCD3EF','#C2C8E8','#D3CEEA','#E3D6EC','#F1E0F1','#F8ECF5'],
+    'nuvem':      ['#D4DDE8','#CCD6E5','#DBE3ED','#E7EEF4','#F1F5FA','#F7FAFB'],
+    'nuvem-chuva':['#BBCFE9','#B4CAE7','#C5D6EE','#D8E4F4','#E6EEF8','#F0F5FB'],
+    'chuva-lua':  ['#C2C9ED','#B8C0E6','#CACEEA','#DBD8ED','#EAE4F4','#F5F0FA'],
+    'chuva-sol':  ['#B7CCFD','#ADC8FD','#C9BDFD','#FECBD5','#FDDDBF','#FEE7CD']
   };
   var FUNDO_NOMES = {'sol':'Sol','nuvem-sol':'Nuvem com sol','lua':'Lua','nuvem-lua':'Nuvem com lua','nuvem':'Nuvem','nuvem-chuva':'Nuvem com chuva','chuva-lua':'Chuva com lua','chuva-sol':'Chuva com sol'};
   var fundoCfg = { on: true, modo: 'dinamico', estatico: 'sol', ultimo: 'nuvem-sol' };
@@ -1361,7 +1365,11 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
   function fundoGradiente(kind) {
     var paleta = fundoEscuro() ? FUNDOS : FUNDOS_CLARO;
     var c = paleta[kind] || paleta['nuvem-sol'];
-    return 'linear-gradient(180deg,' + c[0] + ' 8%,' + c[1] + ' 24%,' + c[2] + ' 40%,' + c[3] + ' 56%,' + c[4] + ' 70%,' + c[5] + ' 84%)';
+    return 'radial-gradient(60% 42% at 18% 22%, ' + c[1] + ' 0%, transparent 70%),'
+      + 'radial-gradient(55% 40% at 84% 30%, ' + c[3] + ' 0%, transparent 72%),'
+      + 'radial-gradient(70% 48% at 50% 78%, ' + c[5] + ' 0%, transparent 74%),'
+      + 'radial-gradient(50% 36% at 70% 62%, ' + c[4] + ' 0%, transparent 70%),'
+      + 'linear-gradient(180deg, ' + c[0] + ' 0%, ' + c[2] + ' 52%, ' + c[5] + ' 100%)';
   }
   var fundoAtual = null, fundoCamada = 0;
   function fundoAplicar(kind) {
