@@ -170,7 +170,7 @@ textarea.input{padding:12px 14px;min-height:120px;resize:vertical;font-family:ui
   position:relative;isolation:isolate;pointer-events:auto;max-width:420px;margin:0 auto;
   display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:9999px;
   background:var(--glass-bg);
-  -webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.04);backdrop-filter:blur(22px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter:blur(7px) saturate(210%) brightness(1.06);backdrop-filter:blur(7px) saturate(210%) brightness(1.06);
   border:1px solid var(--glass-edge);
   box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),0 10px 30px var(--glass-drop);
 }
@@ -366,6 +366,16 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 @keyframes fundoDeriva{from{transform:scale(1.06) translate(-1.5%,-1%)}to{transform:scale(1.12) translate(1.5%,1.5%)}}
 #fundo .camada{animation:fundoDeriva 26s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){#fundo .camada{animation:none}}
+
+/* Liquid de verdade: barra clara, bolha com refracao por filtro SVG no toque/arrasto */
+.tabs{background:color-mix(in srgb,var(--surface) 34%,transparent)}
+.glass-pill{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(255,255,255,.14)),color-mix(in srgb,var(--surface) 22%,transparent)}
+.tabs.pressed .glass-pill,.tabs.dragging .glass-pill{
+  filter:url(#lg-pill);
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 40%,rgba(255,255,255,.12)),rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(1px) saturate(230%) brightness(1.1);
+  backdrop-filter:blur(1px) saturate(230%) brightness(1.1);
+}
 </style>
 </head>
 <body>
@@ -570,7 +580,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 </filter>
 <filter id="lg-pill" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
 <feImage id="lg-pill-map" result="map" preserveAspectRatio="none"/>
-<feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+<feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G"/>
 </filter></defs></svg>
 <nav class="tabbar" aria-label="Seções">
   <div class="tabs" data-active="hoje">
@@ -595,7 +605,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.12.0';
+  var VERSION = '1.13.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
