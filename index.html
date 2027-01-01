@@ -377,6 +377,9 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
   backdrop-filter:blur(3px) saturate(200%) brightness(1.08);
 }
 html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
+
+.seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 16%,var(--surface));color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.tabbar{transform:translate3d(0,0,0);will-change:transform}
 </style>
 </head>
 <body>
@@ -605,7 +608,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 (function () {
   'use strict';
 
-  var VERSION = '1.14.3';
+  var VERSION = '1.14.4';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
