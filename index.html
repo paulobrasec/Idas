@@ -527,21 +527,24 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
         <div class="row">
           <details class="row-details"><summary><span class="row-title">Backup automático</span></summary><div class="row-sub" id="backup-status">Não configurado.</div>
           <div class="row-ctl full">
-            <input class="input" id="bk-owner" type="text" placeholder="Usuário do GitHub" autocomplete="off" autocapitalize="none" aria-label="Usuário do GitHub">
-            <input class="input" id="bk-repo" type="text" placeholder="Repositório privado (ex.: Tod-backup)" autocomplete="off" autocapitalize="none" aria-label="Repositório privado de backup">
-            <input class="input" id="bk-token" type="password" placeholder="Token limitado a esse repositório" autocomplete="off" aria-label="Token do GitHub">
             <div class="row-btns">
               <button class="btn small primary" id="bk-save" type="button">Salvar e testar</button>
               <button class="btn small outline" id="bk-now" type="button">Backup agora</button>
               <button class="btn small outline" id="bk-restore" type="button">Restaurar</button>
             </div>
+            <details class="row-details"><summary><span class="row-title">Configuração</span></summary>
+            <div class="row-ctl full">
+            <input class="input" id="bk-owner" type="text" placeholder="Usuário do GitHub" autocomplete="off" autocapitalize="none" aria-label="Usuário do GitHub">
+            <input class="input" id="bk-repo" type="text" placeholder="Repositório privado (ex.: Tod-backup)" autocomplete="off" autocapitalize="none" aria-label="Repositório privado de backup">
+            <input class="input" id="bk-token" type="password" placeholder="Token limitado a esse repositório" autocomplete="off" aria-label="Token do GitHub">
             <button class="link" id="bk-remove" type="button" hidden>Remover token deste aparelho</button>
             <p class="sub">O token fica só neste aparelho e nunca vai para o código público. Use um token fine-grained com acesso somente a esse repositório privado.</p>
+            </div></details>
           </div></details>
         </div>
         <div class="row">
-          <div class="row-text"><div class="row-title">Desfazer alterações</div><div class="row-sub" id="snap-txt"></div></div>
-          <div class="row-ctl"><button class="btn small outline" id="snap-restore" type="button">Voltar ao estado anterior</button></div>
+          <details class="row-details"><summary><span class="row-title">Desfazer alterações</span></summary><div class="row-sub" id="snap-txt"></div>
+          <div class="row-ctl full"><button class="btn small outline" id="snap-restore" type="button">Voltar ao estado anterior</button></div></details>
         </div>
         <div class="row">
           <details class="row-details"><summary><span class="row-title">Exportar idas</span></summary><div class="row-sub">Arquivo CSV com todos os meses.</div>
@@ -605,7 +608,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.13.2';
+  var VERSION = '1.14.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
