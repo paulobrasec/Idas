@@ -380,6 +380,15 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 
 .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 16%,var(--surface));color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .tabbar{transform:translate3d(0,0,0);will-change:transform}
+
+/* Casca de app: a pagina nao rola, quem rola e o conteudo. Tab bar e acao
+   ancoradas na casca, imunes ao bug de fixed do iOS instalado. */
+html,body{height:100dvh}
+body{position:relative;overflow:hidden;padding:0}
+.wrap{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:110px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabbar,.action-zone,.compact-head{position:absolute}
 </style>
 </head>
 <body>
@@ -608,7 +617,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 (function () {
   'use strict';
 
-  var VERSION = '1.14.5';
+  var VERSION = '1.14.6';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1453,9 +1462,9 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
     function upd() {
       var tab = (location.hash || '#hoje').slice(1);
       el.textContent = names[tab] || 'Hoje';
-      el.classList.toggle('show', window.scrollY > 72);
+      var w = document.querySelector('.wrap'); el.classList.toggle('show', (w ? w.scrollTop : 0) > 72);
     }
-    window.addEventListener('scroll', upd, { passive: true });
+    var w = document.querySelector('.wrap'); if (w) w.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('hashchange', upd);
     upd();
   })();
