@@ -1,4 +1,4 @@
-const CACHE = 'idas-ao-trabalho-v40';
+const CACHE = 'idas-ao-trabalho-v41';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -18,6 +18,7 @@ self.addEventListener('fetch', (e) => {
       }
       return res;
     }).catch(() => cached);
-    return cached || network;
+    var isDoc = e.request.mode === 'navigate' || /index\.html$/.test(new URL(e.request.url).pathname);
+    return isDoc ? network.then(function (r) { return r || cached; }) : (cached || network);
   }));
 });

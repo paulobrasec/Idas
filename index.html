@@ -605,7 +605,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 (function () {
   'use strict';
 
-  var VERSION = '1.14.2';
+  var VERSION = '1.14.3';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
@@ -1551,7 +1551,11 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
   })();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () {});
+      var recarregou = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (recarregou) return; recarregou = true; location.reload();
+      });
     });
   }
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
