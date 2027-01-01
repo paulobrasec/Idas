@@ -371,10 +371,10 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .tabs{background:color-mix(in srgb,var(--surface) 34%,transparent)}
 .glass-pill{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(255,255,255,.14)),color-mix(in srgb,var(--surface) 22%,transparent)}
 .tabs.pressed .glass-pill,.tabs.dragging .glass-pill{
-  filter:url(#lg-pill);
-  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 40%,rgba(255,255,255,.12)),rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(1px) saturate(230%) brightness(1.1);
-  backdrop-filter:blur(1px) saturate(230%) brightness(1.1);
+  filter:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.06) 40%,rgba(255,255,255,.18)),rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(3px) saturate(200%) brightness(1.08);
+  backdrop-filter:blur(3px) saturate(200%) brightness(1.08);
 }
 </style>
 </head>
@@ -605,7 +605,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.13.0';
+  var VERSION = '1.13.1';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
