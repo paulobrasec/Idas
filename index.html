@@ -362,6 +362,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .date-row{color:var(--ink)}
 #fundo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 18%);pointer-events:none}
 [data-theme="light"] #fundo::after{display:none}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #fundo::after{display:none}}
 </style>
 </head>
 <body>
@@ -591,7 +592,7 @@ body{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 (function () {
   'use strict';
 
-  var VERSION = '1.11.1';
+  var VERSION = '1.11.2';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
