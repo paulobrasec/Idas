@@ -436,6 +436,12 @@ html[data-theme="dark"] .tabs,html:not([data-theme="light"]) .tabs{background:li
 html[data-theme="dark"] .glass-pill,html:not([data-theme="light"]) .glass-pill{background:rgba(255,255,255,.14);box-shadow:none}
 @media (prefers-color-scheme:light){html:not([data-theme="dark"]) .glass-pill{background:rgba(0,0,0,.07);box-shadow:none}}
 html .tabs .tab-btn[aria-current="page"]{color:var(--accent)}
+
+/* Contorno: no kit não há stroke; as sombras laterais do Figma são o bisel do
+   material, não uma linha. Em CSS elas viram contorno duro, então saem. */
+.tabs{box-shadow:0 8px 15px rgba(0,0,0,.02),inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-theme="dark"] .tabs,html:not([data-theme="light"]) .tabs{box-shadow:0 8px 15px rgba(0,0,0,.04),inset 0 0 0 .5px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"]) .tabs{box-shadow:0 8px 15px rgba(0,0,0,.02),inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}}
 </style>
 </head>
 <body>
@@ -663,7 +669,7 @@ html .tabs .tab-btn[aria-current="page"]{color:var(--accent)}
 (function () {
   'use strict';
 
-  var VERSION = '1.15.1';
+  var VERSION = '1.15.2';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
