@@ -399,6 +399,28 @@ html:not([data-theme="light"]) .seg button[aria-pressed="true"]{background:color
 .tabbar{padding-bottom:21px}
 .action-zone{bottom:calc(21px + 68px + 16px)}
 html,body{height:100%;height:100lvh}
+
+/* Tab bar conforme o kit iOS and iPadOS 27 (Figma), só visual:
+   vidro 274x62 a 21px da base, botões de 54, pílula de 54, ícone em caixa
+   de 28 e rótulo 10 semibold. Comportamento e bolha intocados. */
+.tabs{width:min(274px,calc(100% - 32px));height:62px;padding:4px 5px;border:0;
+  -webkit-backdrop-filter:blur(6px) saturate(210%) brightness(1.06);backdrop-filter:blur(6px) saturate(210%) brightness(1.06);
+  box-shadow:1.25px 0 0 -.75px #D0D0D0,-1.25px 0 0 -.75px #D0D0D0,0 0 0 .5px #E8E8E8,0 8px 15px rgba(0,0,0,.02),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(40,40,40,.18)}
+.tabs{background:linear-gradient(rgba(248,248,248,.58),rgba(248,248,248,.58))}
+html[data-theme="dark"] .tabs,html:not([data-theme="light"]) .tabs{background:linear-gradient(rgba(153,153,153,.17),rgba(153,153,153,.17));
+  box-shadow:1.25px 0 0 -.75px #A6A6A6,-1.25px 0 0 -.75px #A6A6A6,0 0 0 .5px #A6A6A6,0 8px 15px rgba(0,0,0,.04),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(26,26,26,.55)}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"]) .tabs{background:linear-gradient(rgba(248,248,248,.58),rgba(248,248,248,.58));
+  box-shadow:1.25px 0 0 -.75px #D0D0D0,-1.25px 0 0 -.75px #D0D0D0,0 0 0 .5px #E8E8E8,0 8px 15px rgba(0,0,0,.02),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(40,40,40,.18)}}
+.glass-pill{top:4px;bottom:4px;border:0;background:rgba(237,237,237,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="dark"] .glass-pill,html:not([data-theme="light"]) .glass-pill{background:rgba(18,18,18,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"]) .glass-pill{background:rgba(237,237,237,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}}
+.tab-btn{min-height:54px;gap:1px;padding:6px 8px 7px;justify-content:flex-start;color:#1A1A1A;font-size:.625rem;line-height:1.2;letter-spacing:-.1px}
+html[data-theme="dark"] .tab-btn,html:not([data-theme="light"]) .tab-btn{color:#F5F5F5}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"]) .tab-btn{color:#1A1A1A}}
+.tab-btn[aria-current="page"]{color:var(--accent)}
+.tab-btn svg{width:28px;height:28px}
+.action-zone{bottom:calc(21px + 62px + 16px)}
+@media (prefers-reduced-transparency:reduce){.tabs{background:var(--surface)}}
 </style>
 </head>
 <body>
@@ -626,7 +648,7 @@ html,body{height:100%;height:100lvh}
 (function () {
   'use strict';
 
-  var VERSION = '1.14.11';
+  var VERSION = '1.15.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
