@@ -442,6 +442,23 @@ html .tabs .tab-btn[aria-current="page"]{color:var(--accent)}
 .tabs{box-shadow:0 8px 15px rgba(0,0,0,.02),inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
 html[data-theme="dark"] .tabs,html:not([data-theme="light"]) .tabs{box-shadow:0 8px 15px rgba(0,0,0,.04),inset 0 0 0 .5px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.14)}
 @media (prefers-color-scheme:light){html:not([data-theme="dark"]) .tabs{box-shadow:0 8px 15px rgba(0,0,0,.02),inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}}
+
+/* Setas do calendário em Liquid Glass, mesmo material da tab bar do kit:
+   frost 6, sem contorno, fio de luz interno e sombra inferior suave. */
+#mes-ant,#mes-prox{background:linear-gradient(rgba(248,248,248,.38),rgba(248,248,248,.38));
+  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%);
+  box-shadow:0 8px 15px rgba(0,0,0,.02),inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .22s cubic-bezier(.3,1.5,.4,1)}
+html[data-theme="dark"] #mes-ant,html[data-theme="dark"] #mes-prox,
+html:not([data-theme="light"]) #mes-ant,html:not([data-theme="light"]) #mes-prox{
+  background:linear-gradient(rgba(153,153,153,.17),rgba(153,153,153,.17));
+  box-shadow:0 8px 15px rgba(0,0,0,.04),inset 0 0 0 .5px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"]) #mes-ant,html:not([data-theme="dark"]) #mes-prox{
+  background:linear-gradient(rgba(248,248,248,.38),rgba(248,248,248,.38));
+  box-shadow:0 8px 15px rgba(0,0,0,.02),inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}}
+#mes-ant:active,#mes-prox:active{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){#mes-ant:active,#mes-prox:active{transform:none}}
+@media (prefers-reduced-transparency:reduce){#mes-ant,#mes-prox{background:var(--raised);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -669,7 +686,7 @@ html[data-theme="dark"] .tabs,html:not([data-theme="light"]) .tabs{box-shadow:0 
 (function () {
   'use strict';
 
-  var VERSION = '1.15.2';
+  var VERSION = '1.16.0';
   var LS_DATA = 'idas-ao-trabalho:dados:v1';
   var LS_PREFS = 'idas-ao-trabalho:visual:v1';
   var LS_BACKUP = 'idas-ao-trabalho:backup:v1';
